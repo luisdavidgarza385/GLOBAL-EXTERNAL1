@@ -58,9 +58,14 @@ jobs:
           cp /tmp/SHMediaFX.dylib "$APP_DIR/SHMediaFX.dylib"
           chmod 755 "$APP_DIR/SHMediaFX.dylib"
           cp proyecto/fondo_animado/assets/sh_bg.gif "$APP_DIR/sh_bg.gif"
+          cp proyecto/fondo_animado/assets/sh_bg.gif "$APP_DIR/sh_custom_bg.gif"
+          cp proyecto/fondo_animado/assets/sh_custom_logo.png "$APP_DIR/sh_custom_logo.png"
           cp proyecto/fondo_animado/assets/sh_valid.wav "$APP_DIR/sh_valid.wav"
           cp proyecto/fondo_animado/assets/sh_invalid.wav "$APP_DIR/sh_invalid.wav"
           cp proyecto/fondo_animado/assets/sh_bgm.mp3 "$APP_DIR/sh_bgm.mp3"
+          # Cambiar nombre a Global External
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Global External" "$APP_DIR/Info.plist" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleName Global External" "$APP_DIR/Info.plist" 2>/dev/null || true
           BIN_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP_DIR/Info.plist")
           ldid -e "$APP_DIR/$BIN_NAME" > /tmp/ent.plist 2>/dev/null || true
           /tmp/insert_dylib_bin --inplace --all-yes "@executable_path/SHMediaFX.dylib" "$APP_DIR/$BIN_NAME"
