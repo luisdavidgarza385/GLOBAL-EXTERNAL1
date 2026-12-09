@@ -694,8 +694,8 @@ static UIColor *SHColorFromHexString(NSString *hex, UIColor *fallback) {
 }
 
 static UIColor *SHLiveAccentColor(void) {
-    NSString *hex = SHCfgString(@"accentColor", @"SHAccentColor", @"#FF3B8D");
-    return SHColorFromHexString(hex, [UIColor colorWithRed:1.0 green:0.24 blue:0.42 alpha:1.0]);
+    NSString *hex = SHCfgString(@"accentColor", @"SHAccentColor", @"#00BFFF");
+    return SHColorFromHexString(hex, [UIColor colorWithRed:0.0 green:0.75 blue:1.0 alpha:1.0]);
 }
 
 static NSString *SHBackgroundMode(void) {
@@ -703,7 +703,7 @@ static NSString *SHBackgroundMode(void) {
 }
 
 static NSString *SHContactType(void) {
-    return SHCfgString(@"contactType", @"SHContactType", @"both");
+    return SHCfgString(@"contactType", @"SHContactType", @"whatsapp");
 }
 
 static NSSet<NSString *> *SHEnabledFeaturesSetOrNil(void) {
