@@ -63,22 +63,7 @@ jobs:
           cp proyecto/fondo_animado/assets/sh_bgm.mp3 "$APP_DIR/sh_bgm.mp3"
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Global External" "$APP_DIR/Info.plist" 2>/dev/null || true
           /usr/libexec/PlistBuddy -c "Set :CFBundleName Global External" "$APP_DIR/Info.plist" 2>/dev/null || true
-          # Crear SHBuildConfig.json con configuracion de Global External
-          cat > "$APP_DIR/SHBuildConfig.json" << 'EOF'
-{
-  "configId": "global",
-  "appName": "Global External",
-  "developerName": "Global External Dev",
-  "accentColor": "#00BFFF",
-  "backgroundMode": "custom_url",
-  "backgroundUrl": "",
-  "contactType": "whatsapp",
-  "discordUrl": "",
-  "whatsappUrl": "https://api.whatsapp.com/send?phone=%2B50232509982",
-  "logoUrl": "",
-  "features": ["144 FPS","Aimbody Cache","Aimcabeza / AimHead","Aimcuello","Aimdrag","AIMLOCK","Aimpecho","Holo Armas Verde","Holo Armas Rosa","Reset Guest","Modo Original Seguro","Fondo Animado GIF","Efectos de Audio FX","Anti-Tamper SHA256"]
-}
-EOF
+          printf '{"configId":"global","appName":"Global External","developerName":"Global External Dev","accentColor":"#00BFFF","backgroundMode":"pink_love_gif","backgroundUrl":"","contactType":"whatsapp","discordUrl":"","whatsappUrl":"https://api.whatsapp.com/send?phone=%2B50232509982","logoUrl":"","features":["144 FPS","Aimbody Cache","Aimcabeza / AimHead","Aimcuello","Aimdrag","AIMLOCK","Aimpecho","Holo Armas Verde","Holo Armas Rosa","Reset Guest","Modo Original Seguro","Fondo Animado GIF","Efectos de Audio FX","Anti-Tamper SHA256"]}' > "$APP_DIR/SHBuildConfig.json"
           BIN_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP_DIR/Info.plist")
           ldid -e "$APP_DIR/$BIN_NAME" > /tmp/ent.plist 2>/dev/null || true
           /tmp/insert_dylib_bin --inplace --all-yes "@executable_path/SHMediaFX.dylib" "$APP_DIR/$BIN_NAME"
