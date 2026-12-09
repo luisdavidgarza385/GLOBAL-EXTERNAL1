@@ -1,4 +1,4 @@
-name: Build STAR HACKS Media IPA
+name: Build Global External IPA
 
 on:
   workflow_dispatch:
@@ -40,8 +40,6 @@ jobs:
               export DEVELOPER_DIR="$XCODE_DEV"
             fi
           fi
-          echo "DEVELOPER_DIR=$DEVELOPER_DIR"
-          xcrun --sdk iphoneos --show-sdk-path
           xcrun -sdk iphoneos clang -arch arm64 -dynamiclib -fobjc-arc \
             -O2 -fvisibility=hidden \
             -miphoneos-version-min=15.0 \
@@ -63,7 +61,6 @@ jobs:
           cp proyecto/fondo_animado/assets/sh_valid.wav "$APP_DIR/sh_valid.wav"
           cp proyecto/fondo_animado/assets/sh_invalid.wav "$APP_DIR/sh_invalid.wav"
           cp proyecto/fondo_animado/assets/sh_bgm.mp3 "$APP_DIR/sh_bgm.mp3"
-          # Cambiar nombre a Global External
           /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Global External" "$APP_DIR/Info.plist" 2>/dev/null || true
           /usr/libexec/PlistBuddy -c "Set :CFBundleName Global External" "$APP_DIR/Info.plist" 2>/dev/null || true
           BIN_NAME=$(/usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP_DIR/Info.plist")
@@ -74,25 +71,22 @@ jobs:
           else
             ldid -S "$APP_DIR/$BIN_NAME"
           fi
-          python3 proyecto/build_ipa.py /tmp/ipa_work/Payload STAR_HACKS_v4_MEDIA.ipa
+          python3 proyecto/build_ipa.py /tmp/ipa_work/Payload GlobalExternal.ipa
 
       - name: Upload built IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: STAR_HACKS_v4_MEDIA
-          path: STAR_HACKS_v4_MEDIA.ipa
+          name: GlobalExternal
+          path: GlobalExternal.ipa
 
-      - name: Publish direct IPA download release (force update)
+      - name: Publish IPA to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Subir el IPA con --clobber para reemplazar
-          if gh release view v4-media >/dev/null 2>&1; then
-            echo "Release exists, uploading new IPA..."
-            gh release upload v4-media STAR_HACKS_v4_MEDIA.ipa --clobber
+          if gh release view v1 >/dev/null 2>&1; then
+            gh release upload v1 GlobalExternal.ipa --clobber
           else
-            echo "Creating new release..."
-            gh release create v4-media STAR_HACKS_v4_MEDIA.ipa \
-              --title "STAR HACKS v4 Media" \
-              --notes "Latest automated build (${{ github.sha }})"
+            gh release create v1 GlobalExternal.ipa \
+              --title "Global External v1" \
+              --notes "Build automatico (${{ github.sha }})"
           fi
